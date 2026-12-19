@@ -1,0 +1,25 @@
+from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
+
+schema_brz = StructType([
+    StructField("customerID", StringType(), True),
+    StructField("gender", StringType(), True),
+    StructField("SeniorCitizen", IntegerType(), True),
+    StructField("Partner", StringType(), True),
+    StructField("Dependents", StringType(), True),
+    StructField("tenure", IntegerType(), True),
+    StructField("PhoneService", StringType(), True),
+    StructField("MultipleLines", StringType(), True),
+    StructField("InternetService", StringType(), True),
+    StructField("OnlineSecurity", StringType(), True),
+    StructField("OnlineBackup", StringType(), True),
+    StructField("DeviceProtection", StringType(), True),
+    StructField("TechSupport", StringType(), True),
+    StructField("StreamingTV", StringType(), True),
+    StructField("StreamingMovies", StringType(), True),
+    StructField("Contract", StringType(), True),
+    StructField("PaperlessBilling", StringType(), True),
+    StructField("PaymentMethod", StringType(), True),
+    StructField("MonthlyCharges", DoubleType(), True),
+    StructField("TotalCharges", DoubleType(), True),
+    StructField("Churn", StringType(), True),
+])
