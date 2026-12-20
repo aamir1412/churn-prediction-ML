@@ -24,7 +24,7 @@ schema_brz = StructType([
     StructField("Churn", StringType(), True),
 ])
 
-COLUMN_RENAME_MAP: dict[str, str] = {
+COLUMN_RENAME_MAP = {
     "customerID": "customer_id",
     "gender": "gender",
     "SeniorCitizen": "senior_citizen",
