@@ -1,4 +1,4 @@
-from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
+from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType, TimestampType
 
 schema_brz = StructType([
     StructField("customerID", StringType(), True),
@@ -24,6 +24,7 @@ schema_brz = StructType([
     StructField("Churn", StringType(), True),
 ])
 
+#Bronze column rename map
 COLUMN_RENAME_MAP = {
     "customerID": "customer_id",
     "gender": "gender",
@@ -47,3 +48,63 @@ COLUMN_RENAME_MAP = {
     "TotalCharges": "total_charges",
     "Churn": "churn",
 }
+
+# Base Silver schema matching scoring_df (24 columns)
+schema_slv = StructType([
+    StructField("customer_id", StringType(), True),
+    StructField("gender", StringType(), True),
+    StructField("senior_citizen", IntegerType(), True),
+    StructField("partner", StringType(), True),
+    StructField("dependents", StringType(), True),
+    StructField("tenure", IntegerType(), True),
+    StructField("phone_service", StringType(), True),
+    StructField("multiple_lines", StringType(), True),
+    StructField("internet_service", StringType(), True),
+    StructField("online_security", StringType(), True),
+    StructField("online_backup", StringType(), True),
+    StructField("device_protection", StringType(), True),
+    StructField("tech_support", StringType(), True),
+    StructField("streaming_tv", StringType(), True),
+    StructField("streaming_movies", StringType(), True),
+    StructField("contract", StringType(), True),
+    StructField("paperless_billing", StringType(), True),
+    StructField("payment_method", StringType(), True),
+    StructField("monthly_charges", DoubleType(), True),
+    StructField("total_charges", DoubleType(), True),
+    StructField("_ingest_ts", TimestampType(), True),
+    StructField("_file_path", StringType(), True),
+    StructField("_batch_id", StringType(), True),
+    StructField("_update_ts", TimestampType(), True),
+])
+
+# Schema for churn prediction delta table 
+schema_scored = StructType([
+    StructField("prediction", DoubleType(), False),
+    StructField("customer_id", StringType(), True),
+    StructField("gender", StringType(), True),
+    StructField("senior_citizen", IntegerType(), True),
+    StructField("partner", StringType(), True),
+    StructField("dependents", StringType(), True),
+    StructField("tenure", IntegerType(), True),
+    StructField("phone_service", StringType(), True),
+    StructField("multiple_lines", StringType(), True),
+    StructField("internet_service", StringType(), True),
+    StructField("online_security", StringType(), True),
+    StructField("online_backup", StringType(), True),
+    StructField("device_protection", StringType(), True),
+    StructField("tech_support", StringType(), True),
+    StructField("streaming_tv", StringType(), True),
+    StructField("streaming_movies", StringType(), True),
+    StructField("contract", StringType(), True),
+    StructField("paperless_billing", StringType(), True),
+    StructField("payment_method", StringType(), True),
+    StructField("monthly_charges", DoubleType(), True),
+    StructField("total_charges", DoubleType(), True),
+    StructField("_ingest_ts", TimestampType(), True),
+    StructField("_file_path", StringType(), True),
+    StructField("_batch_id", StringType(), True),
+    StructField("_churn_prob_pct", DoubleType(), True),
+    StructField("_model_version", StringType(), False),
+    StructField("_model_run_id", StringType(), False),
+    StructField("_score_ts", TimestampType(), False),
+])
