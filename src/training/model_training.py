@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %pip install -q optuna
 
 # COMMAND ----------
@@ -71,7 +75,7 @@ os.makedirs(HPO_DIR, exist_ok=True)
 
 SEED = 42
 HPO_SEED = random.randint(1, 100)
-N_HPO_TRIALS = 6
+N_HPO_TRIALS = 9
 N_FOLDS = 3
 TOP_N_HPO = 2
 LATEST_N_MODEL_VERSIONS = 2
