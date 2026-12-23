@@ -48,11 +48,11 @@ from util.transformations import add_contract_ordinal
 dbutils.widgets.text("catalog", "telco_dev")
 catalog = dbutils.widgets.get("catalog").strip()
 
-dbutils.widgets.text("model_family", "gbt")
+# dbutils.widgets.text("model_family", "rf")
 model_family = dbutils.widgets.get("model_family").strip().lower()
 assert model_family in {"rf", "gbt"}, f"Unsupported model_family: {model_family}"
 
-dbutils.widgets.text("is_hpo", "True")
+# dbutils.widgets.text("is_hpo", "True")
 is_hpo = dbutils.widgets.get("is_hpo").strip().lower() == "true"
 
 SRC_TABLE = f"{catalog}.churn_slv.customer_slv"
@@ -307,7 +307,6 @@ print("Best model versions range:", LATEST_N_MODEL_VERSIONS)
 
 # COMMAND ----------
 
-SEED = HPO_SEED
 # Fit final model, evaluate PR-AUC, and log dual artifacts to MLflow + UC
 ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 run_dfs_tmp = f"{DFS_TMP}/run_{model_family}_{ts}"
