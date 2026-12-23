@@ -44,15 +44,17 @@ from util.transformations import add_contract_ordinal
 
 # COMMAND ----------
 
-# Notebook-wide parameters and UC/MLflow constants (single source of truth)
-dbutils.widgets.text("catalog", "telco_dev")
-catalog = dbutils.widgets.get("catalog").strip()
-
+# dbutils.widgets.text("catalog", "telco_dev")
 # dbutils.widgets.text("model_family", "rf")
+# dbutils.widgets.text("is_hpo", "True")
+
+# COMMAND ----------
+
+# Notebook-wide parameters and UC/MLflow constants (single source of truth)
+catalog = dbutils.widgets.get("catalog").strip()
 model_family = dbutils.widgets.get("model_family").strip().lower()
 assert model_family in {"rf", "gbt"}, f"Unsupported model_family: {model_family}"
 
-# dbutils.widgets.text("is_hpo", "True")
 is_hpo = dbutils.widgets.get("is_hpo").strip().lower() == "true"
 
 SRC_TABLE = f"{catalog}.churn_slv.customer_slv"
