@@ -78,9 +78,10 @@ schema_slv = StructType([
 ])
 
 # Schema for churn prediction delta table 
-schema_scored = StructType([
-    StructField("prediction", DoubleType(), False),
+schema_scored = StructType([    
     StructField("customer_id", StringType(), True),
+    StructField("prediction", DoubleType(), False),
+    StructField("_model_family", StringType(), False),    
     StructField("gender", StringType(), True),
     StructField("senior_citizen", IntegerType(), True),
     StructField("partner", StringType(), True),
