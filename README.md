@@ -37,11 +37,12 @@ An end-to-end **Telco Customer Churn** system on **Databricks** that flags at-ri
 
 ## 📁 Project Structure
 
+
 ```text
 churn-prediction-ML/
 ├── _Churn_Prediction_AI_BI_dbx_dashboard.png   # AI/BI Dashboard snapshot
-├── _gbt_confusion_matrix.png				            # Confusion Matrix GBT
-├── _rf_confusion_matrix.png				            # Confusion Matrix RF
+├── _gbt_confusion_matrix.png                   # Confusion Matrix GBT
+├── _rf_confusion_matrix.png                    # Confusion Matrix RF
 ├── Project_Documentation.ipynb                 # Project notes & roadmap
 ├── exploration/
 │   ├── 01_dataset_prep.ipynb                   # Stratified split & batch simulation
@@ -49,11 +50,12 @@ churn-prediction-ML/
 │   └── 03_models_exploration.ipynb             # LR weights/Coeff, SHAP, correlation matrix
 ├── jobs/
 │   ├── all_jobs.png                            # All scheduled Databricks Workflows/Jobs
-│   ├── elt_customers_job.png                   # Feature ELT DAG
-│   ├── model_training_job.png                  # Weekend training & @champion promotion
 │   ├── churn_prediction_job.png                # Weekday batch scoring job
-│   └── jobs_snapshot.ipynb                     # Job config 
+│   ├── elt_customers_job.png                   # Feature ELT DAG
+│   ├── jobs_snapshot.ipynb                     # Job config & run snapshots
+│   └── model_training_job.png                  # Weekend training & @champion promotion
 ├── report_n_snapshot/
+│   ├── features_correlation_matrix.png         # Feature correlation heatmap (EDA)
 │   ├── gbt_model_artifact.png                  # Logged GBT pipeline + model tree
 │   ├── gbt_model_versions.png                  # GBT UC registry versions & aliases
 │   ├── gbt_training_metrics.png                # GBT train/test PR-AUC runs
@@ -62,17 +64,18 @@ churn-prediction-ML/
 │   ├── prediction_review.ipynb                 # Scored customer & risk-band review
 │   ├── rf_model_artifact.png                   # Logged RF pipeline + model tree
 │   ├── rf_model_versions.png                   # RF UC registry versions & aliases
-│   └── rf_training_metrics.png                 # RF train/test PR-AUC runs
+│   ├── rf_training_metrics.png                 # RF train/test PR-AUC runs
+│   └── SHAP_features_importance.png            # SHAP feature importance plot
 ├── src/
 │   ├── feature_elt/
 │   │   ├── 01a_ingest_training_customer_brz.ipynb
 │   │   ├── 01b_ingest_scoring_customer_brz.ipynb
 │   │   ├── 02_refine_customer_slv.ipynb
 │   │   └── 03_load_customer_feat_gld.ipynb
-│   ├── training/
-│   │   └── model_training.py                   # Parameterized rf/gbt, is_hpo, dual log, @champion
-│   └── scoring/
-│       └── churn_prediction.ipynb              # @champion load, scoring & Delta output
+│   ├── scoring/
+│   │   └── churn_prediction.ipynb              # @champion load, scoring & Delta output
+│   └── training/
+│       └── model_training.ipynb                # Parameterized rf/gbt, is_hpo, dual log, @champion
 └── util/
     ├── __init__.py
     ├── add_metadata.py                         # Audit columns & batch UUIDs
@@ -81,6 +84,7 @@ churn-prediction-ML/
     ├── helper.py                               # Class-ratio & shared helpers
     ├── schemas.py                              # Explicit StructTypes
     └── transformations.py                      # Normalization, encoding & vectorization
+
 ```
 
 ---
